@@ -41,6 +41,7 @@ body.reading .mast{padding:1.1rem 0}body.reading .tagline,body.reading .ruler{di
 .essay-line .metadata{margin-top:1rem}
 .essay-links{margin-left:auto;display:grid;gap:1.2rem;white-space:nowrap}
 .essay-line .save{position:absolute;right:-.5rem;top:-.25rem}
+.essay-line+.essay-line .save{top:.9rem}
 .essay-line .link{font-size:.9rem;white-space:nowrap;justify-content:center}
 .essay-line .link svg{width:18px}
 .library-entry{border-top:1px solid var(--line);padding:1.3rem 0;margin-top:1.5rem}

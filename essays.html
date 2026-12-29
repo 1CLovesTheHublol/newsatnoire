@@ -64,7 +64,10 @@
     </section>
     <div class="wrap">
       <div class="filters" id="filters" role="group" aria-label="Filter by section" hidden></div>
-      <div class="list" id="list"><a class="item" href="against-the-virtue-of-weakness.html"><span class="cat">Literature</span><div><h2>Against the Virtue of Weakness</h2><p>Justine, Power, and the Failure of Moral Idealism</p></div><span class="by"><b>Rell</b>2026</span></a></div>
+      <div class="list" id="list">
+        <a class="item" href="how-black-people-should-address-racism.html"><span class="cat">Politics</span><div><h2>How Black People Should Address Racism</h2><p>How can Black communities build power without waiting for racism to end?</p></div><span class="by"><b>Bantu</b>2026</span></a>
+        <a class="item" href="against-the-virtue-of-weakness.html"><span class="cat">Literature</span><div><h2>Against the Virtue of Weakness</h2><p>Justine, Power, and the Failure of Moral Idealism</p></div><span class="by"><b>Rell</b>2026</span></a>
+      </div>
     </div>
   </main>
   <section class="desk"><div class="wrap"><p>Contributors with an invitation can write here.</p><a href="write.html">Writers' Desk →</a></div></section>
@@ -74,20 +77,25 @@
   var list = document.getElementById('list'), filters = document.getElementById('filters'), all = [], cur = 'All';
   function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function date(d) { if (!d) return ''; var x = new Date(d); return isNaN(x) ? '' : x.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); }
-  var feature = {
-    slug: 'against-the-virtue-of-weakness', title: 'Against the Virtue of Weakness',
-    summary: 'Justine, Power, and the Failure of Moral Idealism', author: 'Rell', category: 'Literature'
-  };
+  var features = Array.from(list.querySelectorAll('a.item'), function (item) {
+    return {
+      slug: item.getAttribute('href').replace(/\.html$/, ''),
+      title: item.querySelector('h2').textContent, summary: item.querySelector('p').textContent,
+      author: item.querySelector('.by b').textContent, category: item.querySelector('.cat').textContent
+    };
+  });
   function render() {
     var items = all.filter(function (e) { return cur === 'All' || e.category === cur; });
     list.innerHTML = items.length ? items.map(function (e) {
-      var href = e === feature ? 'against-the-virtue-of-weakness.html' : 'essay.html?e=' + encodeURIComponent(e.slug);
-      return '<a class="item" href="' + href + '"><span class="cat">' + esc(e.category) + '</span><div><h2>' + esc(e.title) + '</h2>' + (e.summary ? '<p>' + esc(e.summary) + '</p>' : '') + '</div><span class="by"><b>' + esc(e.author || 'The Editors') + '</b>' + (e === feature ? '2026' : date(e.date)) + '</span></a>';
+      var href = features.includes(e) ? e.slug + '.html' : 'essay.html?e=' + encodeURIComponent(e.slug);
+      return '<a class="item" href="' + href + '"><span class="cat">' + esc(e.category) + '</span><div><h2>' + esc(e.title) + '</h2>' + (e.summary ? '<p>' + esc(e.summary) + '</p>' : '') + '</div><span class="by"><b>' + esc(e.author || 'The Editors') + '</b>' + (features.includes(e) ? '2026' : date(e.date)) + '</span></a>';
     }).join('') : '<p class="state">The first essays are on their way.</p>';
   }
-  fetch(window.NOIRE_API + '/essays').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
-    all = [feature].concat((Array.isArray(d) ? d : []).filter(function (e) {
-      return e.slug !== feature.slug && String(e.title || '').trim().toLowerCase() !== feature.title.toLowerCase();
+  function showEssays(d) {
+    all = features.concat((Array.isArray(d) ? d : []).filter(function (e) {
+      return e && !features.some(function (f) {
+        return e.slug === f.slug || String(e.title || '').trim().toLowerCase() === f.title.toLowerCase();
+      });
     }));
     var cats = ['All'].concat(all.map(function (e) { return e.category; }).filter(function (c, i, a) { return c && a.indexOf(c) === i; }));
     if (cats.length > 2) {
@@ -96,7 +104,12 @@
       filters.querySelectorAll('button').forEach(function (b) { b.onclick = function () { cur = b.textContent; filters.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); render(); }; });
     }
     render();
-  }).catch(function () { all = [feature]; render(); });
+  }
+  showEssays([]);
+  fetch(window.NOIRE_API + '/essays').then(function (r) {
+    if (!r.ok) throw new Error('Could not load essays');
+    return r.json();
+  }).then(showEssays).catch(function () { /* The journal essays are already available. */ });
 })();
 </script>
 </body>
