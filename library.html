@@ -125,6 +125,10 @@
     .list-card{border-right:none;border-bottom:1px solid rgba(26,26,26,.25)}
     .foot-inner{grid-template-columns:1fr;gap:26px}
   }
+  .doc[hidden]{display:none}
+  .doc .rell-cover{background:#77162b;justify-content:center;align-items:center}
+  .doc .rell-cover .badge{position:absolute;bottom:14px;left:14px}
+  .doc .rell-cover img{width:35%;filter:brightness(0) invert(97%) sepia(12%)}
 </style>
 </head>
 <body>
@@ -143,16 +147,12 @@
   <div class="lib-controls">
     <div class="types" role="group" aria-label="Document types">
       <button aria-pressed="true">All</button>
-      <button aria-pressed="false">Research Papers</button>
-      <button aria-pressed="false">Historical Documents</button>
-      <button aria-pressed="false">White Papers</button>
-      <button aria-pressed="false">Academic References</button>
-      <button aria-pressed="false">Reading Lists</button>
+      <button aria-pressed="false">Monographs</button>
+      <button aria-pressed="false">Essays</button>
     </div>
     <label class="sort">Sort
       <select aria-label="Sort library">
-        <option>Newest</option>
-        <option>Most Downloaded</option>
+        <option>Featured</option>
         <option>A–Z</option>
         <option>By Author</option>
       </select>
@@ -161,7 +161,7 @@
 
   <!-- Library grid (CMS-ready item template ×3) -->
   <section class="lib-grid" data-cms="library-items">
-    <article class="doc">
+    <article class="doc" data-kind="Monographs">
       <a class="cover has-img" href="closed-exit.html" style="background-image:url(assets/closed-exit-cover.webp)"><span class="pages">PDF · 55 pp.</span><span class="badge">Monograph</span></a>
       <div class="body">
         <h3><a href="closed-exit.html">The Closed Exit: Racialisation, Emancipation, and the Making of Anti-Blackness</a></h3>
@@ -171,29 +171,37 @@
         <div class="actions"><a class="preview" href="closed-exit.html">Read · Listen</a><a class="download" href="assets/the-closed-exit.pdf" download="The Closed Exit.pdf">Download</a></div>
       </div>
     </article>
+    <article class="doc" data-kind="Essays">
+      <a class="cover rell-cover" href="against-the-virtue-of-weakness.html" aria-label="Read Against the Virtue of Weakness">
+        <img src="assets/journal/seal.svg" alt="">
+        <span class="pages">PDF · 16 pp.</span><span class="badge">Essay</span>
+      </a>
+      <div class="body">
+        <h3><a href="against-the-virtue-of-weakness.html">Against the Virtue of Weakness</a></h3>
+        <div class="author">Rell · 2026</div>
+        <p>Rell reads the Marquis de Sade’s <em>Justine</em> alongside Nietzsche to ask when moral restraint is a choice and when it reflects a lack of power.</p>
+        <div class="tags"><span>Literature</span><span>Philosophy</span></div>
+        <div class="actions"><a class="preview" href="against-the-virtue-of-weakness.html">Read</a><a class="download" href="assets/against-the-virtue-of-weakness.pdf" download="Against the Virtue of Weakness.pdf">Download PDF</a></div>
+      </div>
+    </article>
   </section>
-
-  <!-- Reading lists -->
-  <div class="lists-band">
-    <div class="section-head"><h2>Curated Reading Lists</h2><a href="coming-soon.html">All Lists →</a></div>
-    <section class="lists" data-cms="reading-lists">
-      <article class="list-card"><span class="num">01</span><h3>List title</h3><p>A themed selection assembled by the editors.</p><span class="count">— items</span></article>
-      <article class="list-card"><span class="num">02</span><h3>List title</h3><p>A themed selection assembled by the editors.</p><span class="count">— items</span></article>
-      <article class="list-card"><span class="num">03</span><h3>List title</h3><p>A themed selection assembled by the editors.</p><span class="count">— items</span></article>
-    </section>
-  </div>
-
   <div data-nn-footer></div>
 
   <script>
-    // Type filter buttons (single-select; CMS supplies filtered items)
-    document.querySelectorAll('.types button').forEach(function(b){
-      b.addEventListener('click', function(){
-        document.querySelectorAll('.types button').forEach(function(x){x.setAttribute('aria-pressed','false');});
-        b.setAttribute('aria-pressed','true');
+    const catalogue = document.querySelector('.lib-grid');
+    const cards = Array.from(catalogue.querySelectorAll('.doc'));
+    document.querySelectorAll('.types button').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('.types button').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+        cards.forEach(card => { card.hidden = button.textContent !== 'All' && card.dataset.kind !== button.textContent; });
       });
     });
+    document.querySelector('.sort select').addEventListener('change', event => {
+      const selector = [null, 'h3', '.author'][event.target.selectedIndex];
+      const ordered = cards.slice();
+      if (selector) ordered.sort((a,b) => a.querySelector(selector).textContent.localeCompare(b.querySelector(selector).textContent));
+      catalogue.append(...ordered);
+    });
   </script>
-
 </body>
 </html>

@@ -83,6 +83,10 @@
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var slug = new URLSearchParams(location.search).get('e') || '';
+  if (slug === 'against-the-virtue-of-weakness') {
+    location.replace('against-the-virtue-of-weakness.html' + location.hash);
+    return;
+  }
   function fail(text) { $('loading').hidden = true; $('missing').hidden = false; if (text) $('missing-p').textContent = text; }
   if (!/^[a-z0-9-]+$/.test(slug)) return fail();
   fetch(window.NOIRE_API + '/essay?e=' + slug).then(function (r) { if (r.status === 404) throw 404; if (!r.ok) throw 0; return r.json(); }).then(function (d) {

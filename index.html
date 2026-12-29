@@ -1,12 +1,12 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>News At Noire — A Journal of Black Political Thought</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f9f7f1">
 <meta name="description" content="News At Noire is an independent journal of Black political thought, history, and culture — featuring essays, research, literary reviews, and long-form editorial analysis.">
 <link rel="canonical" href="https://www.newsatnoire.com/">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="News At Noire">
 <meta property="og:title" content="News At Noire — A Journal of Black Political Thought">
@@ -24,258 +24,141 @@
 <meta name="twitter:image" content="https://www.newsatnoire.com/news-at-noire-og.png">
 <meta name="twitter:image:alt" content="News At Noire — A Journal of Black Political Thought">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsMediaOrganization","name":"News At Noire","url":"https://www.newsatnoire.com","logo":"https://www.newsatnoire.com/news-at-noire-og.png","description":"An independent journal of Black political thought, history, and culture."}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/noire-shell.css">
-<style>
-  :root{--cream:#F4F1EA;--cream-2:#EDE8DC;--ink:#1A1A1A;--maroon:#6E1423;--maroon-2:#8A1E2F;--muted:#6b6256;--body:#3a352d;
-    --display:'Libre Caslon Display',Georgia,serif;--text:'Libre Caslon Text',Georgia,serif;--serif:'Source Serif 4',Georgia,serif;--sans:'Helvetica Neue',Arial,Helvetica,sans-serif}
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{background:var(--cream);color:var(--ink);font-family:var(--serif);line-height:1.5;-webkit-font-smoothing:antialiased}
-  a{color:inherit;text-decoration:none}
-  img{display:block;max-width:100%}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,3vw,24px)}
-  .label{font-family:var(--sans);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--maroon)}
-  .rail-head{display:block;padding-bottom:12px;border-bottom:2px solid var(--ink)}
-
-  .breaking{background:var(--maroon);color:var(--cream);font-family:var(--sans)}
-  .breaking[hidden]{display:none}
-  .breaking .wrap{display:flex;align-items:center;gap:14px;padding-top:8px;padding-bottom:8px;font-size:12px;letter-spacing:.06em}
-  .breaking .tag{text-transform:uppercase;letter-spacing:.2em;font-size:10px;font-weight:700;border:1px solid rgba(244,241,234,.6);padding:3px 8px;white-space:nowrap}
-  .breaking .msg{flex:1}
-  .breaking button{background:none;border:none;color:var(--cream);cursor:pointer;font-size:18px;line-height:1;opacity:.8;min-width:32px;min-height:32px}
-
-  .masthead{text-align:center;padding-top:38px}
-  .wordmark{font-size:clamp(50px,9.6vw,112px);line-height:.95;font-weight:400}
-  .wordmark em{color:var(--maroon)}
-  .dbl{margin-top:22px;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);height:7px}
-  .dateline{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--ink);font-family:var(--sans);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-  .dateline .tagline{color:var(--maroon);letter-spacing:.42em}
-
-  .front{display:grid;grid-template-columns:250px minmax(0,1fr) 290px;padding-top:32px;padding-bottom:44px}
-  .contents{padding-right:26px;border-right:1px solid rgba(26,26,26,.25)}
-  .contents a{display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 8px;padding:14px 0;border-bottom:1px solid rgba(26,26,26,.18)}
-  .contents .n{font-family:var(--sans);font-size:11px;letter-spacing:.14em;color:var(--maroon);padding-top:5px}
-  .contents .t{font-family:var(--text);font-size:19px;line-height:1.2}
-  .contents .d{grid-column:2;display:flex;justify-content:space-between;gap:8px;font-family:var(--sans);font-size:12px;color:var(--muted)}
-  .contents .s{letter-spacing:.12em;text-transform:uppercase;font-size:11px}
-  .contents .live{color:#2f5d3a}
-  .lead{padding:0 30px;border-right:1px solid rgba(26,26,26,.25);display:flex;flex-direction:column;gap:16px}
-  .lead .art{aspect-ratio:16/10;border:1px solid var(--ink);overflow:hidden;background:#4a0f1a}
-  .lead .art img{width:100%;height:100%;object-fit:cover;filter:grayscale(.25) contrast(1.05)}
-  .lead h1 a:hover{color:var(--maroon)}
-  .lead h1{font-family:var(--display);font-weight:400;font-size:clamp(38px,4.6vw,56px);line-height:1.02;text-wrap:balance}
-  .lead .dek{font-size:21px;font-style:italic;line-height:1.45;color:var(--body)}
-  .byline{display:flex;flex-wrap:wrap;gap:6px 14px;padding-top:12px;border-top:1px solid var(--ink);font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-  .byline b{color:var(--ink)}
-  .rail{padding-left:26px;display:flex;flex-direction:column;gap:26px}
-  .lib{display:flex;flex-direction:column;gap:12px}
-  .lib .cover{background:#4a0f1a;color:var(--cream);padding:22px 20px 20px;border:1px solid var(--ink);display:flex;flex-direction:column;gap:12px}
-  .lib .meta{font-family:var(--sans);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#e0a4ad}
-  .lib .title{font-family:var(--display);font-size:32px;line-height:1.05}
-  .lib .sub{font-family:var(--text);font-style:italic;font-size:17px;line-height:1.3;color:#e9e4d9}
-  .lib .hr{height:1px;background:rgba(244,241,234,.35)}
-  .lib .by{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#e9e4d9}
-  .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .btn{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 8px;border:1px solid var(--ink);font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;text-align:center;transition:background .15s,color .15s}
-  .btn:hover{background:var(--ink);color:var(--cream)}
-  .btn.solid{background:var(--maroon);border-color:var(--maroon);color:var(--cream)}
-  .btn.solid:hover{background:var(--maroon-2);color:var(--cream)}
-  .dispatch{background:var(--ink);color:var(--cream);padding:22px 20px;display:flex;flex-direction:column;gap:12px}
-  .dispatch .label{color:#e0a4ad;font-size:10px}
-  .dispatch h2{font-family:var(--text);font-weight:400;font-size:21px;line-height:1.2}
-  .dispatch form{display:flex;flex-direction:column;gap:8px}
-  .dispatch input{background:var(--cream);border:1px solid var(--cream);color:var(--ink);padding:0 12px;min-height:44px;font-family:var(--sans);font-size:14px}
-  .dispatch button{background:var(--maroon);border:1px solid var(--maroon);color:var(--cream);min-height:44px;font-family:var(--sans);font-size:11px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
-  .dispatch button:hover{background:var(--maroon-2)}
-  .dispatch a{font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#e0a4ad}
-
-  .essays{padding-bottom:48px}
-  .sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-top:22px;border-top:3px solid var(--ink);margin-bottom:16px}
-  .sec-head h2{font-family:var(--text);font-weight:400;font-size:22px}
-  .sec-head a{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--maroon)}
-  .essay-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px}
-  .essay{display:flex;flex-direction:column;gap:10px;padding-top:14px;border-top:2px solid var(--ink)}
-  .essay h3{font-family:var(--text);font-weight:400;font-size:25px;line-height:1.15;text-wrap:balance}
-  .essay:hover h3{color:var(--maroon)}
-  .essay p{font-size:16px;line-height:1.5;color:var(--body)}
-  .essay .by{font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-
-  .sections{background:var(--cream-2);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
-  .sections .wrap{padding-top:30px;padding-bottom:34px}
-  .sections .sec-head{border-top:none;padding-top:0}
-  .sec-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:2px solid var(--ink)}
-  .sec-grid a{padding:16px 14px 4px 0;display:flex;flex-direction:column;gap:6px}
-  .sec-grid .n{font-family:var(--sans);font-size:11px;letter-spacing:.2em;color:var(--maroon)}
-  .sec-grid h3{font-family:var(--text);font-weight:400;font-size:21px}
-  .sec-grid p{font-family:var(--sans);font-size:12px;line-height:1.4;color:var(--muted)}
-
-  .about{max-width:820px;margin:0 auto;padding:52px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px}
-  .about p{font-family:var(--text);font-style:italic;font-size:clamp(20px,2.6vw,26px);line-height:1.45;text-wrap:balance}
-  .about .btn{padding:0 22px}
-
-  @media(max-width:1020px){
-    .front{grid-template-columns:minmax(0,1fr) 280px}
-    .contents{grid-column:1/-1;order:3;padding:28px 0 0;border-right:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
-    .contents .rail-head{grid-column:1/-1}
-    .lead{padding-left:0}
-    .sec-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  }
-  @media(max-width:720px){
-    .masthead{padding-top:24px}
-    .dbl{margin-top:14px;height:6px}
-    .dateline{justify-content:center}
-    .dateline .side{display:none}
-    .dateline .tagline{letter-spacing:.28em;font-size:10px}
-    .front{grid-template-columns:minmax(0,1fr);padding-top:20px}
-    .lead{padding:0;border-right:none}
-    .lead .art{aspect-ratio:4/3}
-    .lead .dek{font-size:17px}
-    .rail{padding:28px 0 0}
-    .contents{display:block}
-    .essay-grid{grid-template-columns:minmax(0,1fr);gap:22px}
-    .sec-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  }
-</style>
+<title>News At Noire — A Journal of Black Political Thought</title>
+<link rel="icon" href="assets/journal/seal.svg">
+<link rel="preload" href="assets/journal/fonts/Fraunces_400Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/journal/cover.webp" as="image">
+<link rel="stylesheet" href="assets/journal/style.css">
+<script src="assets/journal/journal.js" defer></script>
+<noscript><style>[data-panel],[data-action],.save{display:none!important}</style></noscript>
 </head>
 <body>
-  <div data-nn-header></div>
-  <script src="assets/noire-shell.js"></script>
-
-  <!-- Breaking-news banner: shows only when an editor sets a message -->
-  <div class="breaking" id="breaking" hidden>
-    <div class="wrap">
-      <span class="tag">Breaking</span>
-      <span class="msg" data-cms="breaking-message">Breaking-news headline appears here when an editor publishes one.</span>
-      <button type="button" aria-label="Dismiss" onclick="document.getElementById('breaking').hidden=true;localStorage.setItem('noire-breaking-dismissed','1')">×</button>
+<a href="#main" class="skip">Skip to the journal</a>
+<header id="top" class="wrap">
+  <div class="mast">
+    <div class="utils left">
+      <button data-panel="menu" class="ico" aria-label="Open menu"><i data-icon="menu"></i></button>
+      <span class="vline"></span>
+      <button data-panel="search" class="text-btn" aria-label="Search"><i data-icon="search"></i><span>Search</span></button>
+    </div>
+    <a class="identity" href="#home" aria-label="News At Noire home">
+      <span class="logo">News At <em>Noire</em></span>
+      <span class="tagline">A Journal of Black Political Thought</span>
+    </a>
+    <div class="utils right">
+      <button data-panel="search" class="small-search text-btn" aria-label="Search"><i data-icon="search"></i></button>
+      <button data-panel="saved" class="ico" aria-label="Reading list" title="Reading list"><i data-icon="save"></i></button>
+      <a href="newsletter.html" class="btn subscribe">Subscribe</a>
     </div>
   </div>
-
-  <section class="wrap masthead" data-nn-masthead>
-    <div class="wordmark">News At <em>Noire</em></div>
-    <div class="dbl"></div>
-    <div class="dateline">
-      <span class="side" id="today">Inaugural Issue</span>
-      <span class="tagline">A Journal of Black Political Thought</span>
-      <span class="side">Est. 2026</span>
-    </div>
-  </section>
-
-  <main class="wrap front">
-    <aside class="contents" aria-label="In this issue">
-      <span class="label rail-head">In This Issue</span>
-      <a href="library.html"><span class="n">01</span><span class="t">Research Library</span><span class="d"><span>Papers &amp; reports</span><span class="s live">Live</span></span></a>
-      <a href="coming-soon.html"><span class="n">02</span><span class="t">Literature</span><span class="d"><span>Reviews &amp; criticism</span><span class="s">Soon</span></span></a>
-      <a href="coming-soon.html"><span class="n">03</span><span class="t">Audio</span><span class="d"><span>Readings &amp; talks</span><span class="s">Soon</span></span></a>
-      <a href="coming-soon.html"><span class="n">04</span><span class="t">Events</span><span class="d"><span>Salons &amp; lectures</span><span class="s">Soon</span></span></a>
-      <a href="coming-soon.html"><span class="n">05</span><span class="t">Politics</span><span class="d"><span>Movements &amp; the state</span><span class="s">Soon</span></span></a>
-      <a href="coming-soon.html"><span class="n">06</span><span class="t">History</span><span class="d"><span>The past, read for now</span><span class="s">Soon</span></span></a>
+  <div class="ruler">
+    <span class="issue-stamp">Inaugural Issue</span>
+    <nav aria-label="Journal">
+      <a href="#home" data-page="home" aria-current="page">Front Page</a>
+      <a href="essays.html">Essays</a>
+      <button data-panel="library">Research Library</button>
+      <button data-action="audio">Audio</button>
+      <button data-panel="about">About</button>
+    </nav>
+    <span class="est">Est. 2026</span>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <div class="wrap" id="home">
+    <aside class="bulletin" id="breaking" hidden>
+      <strong>Breaking</strong>
+      <span data-cms="breaking-message">Breaking-news headline appears here when an editor publishes one.</span>
+      <button type="button" class="ico" aria-label="Dismiss bulletin" data-action="dismiss"><i data-icon="close"></i></button>
     </aside>
-
-    <article class="lead" data-cms="hero">
-      <a class="art" href="closed-exit.html"><img src="assets/lead-mural.jpg" alt="Street mural" width="1200" height="750"></a>
-      <span class="label">History · The Lead Essay</span>
-      <h1><a href="closed-exit.html">The Closed Exit</a></h1>
-      <p class="dek">Racialisation, Emancipation, and the Making of Anti-Blackness.</p>
-      <div class="byline"><b>By 1C</b><span>Full monograph</span><span>About 75 min read</span><a href="closed-exit.html" style="color:var(--maroon)">Read · Listen →</a></div>
-    </article>
-
-    <aside class="rail">
-      <div class="lib">
-        <span class="label rail-head">From the Research Library</span>
-        <a class="cover" href="closed-exit.html">
-          <span class="meta">Monograph · Full text · 55 pp</span>
-          <span class="title">The Closed Exit</span>
-          <span class="sub">Racialisation, Emancipation, and the Making of Anti-Blackness</span>
-          <span class="hr"></span>
-          <span class="by">1C · 2026</span>
-        </a>
-        <div class="btns">
-          <a class="btn" href="closed-exit.html">Read · Listen</a>
-          <a class="btn solid" href="assets/the-closed-exit.pdf" download="The Closed Exit.pdf">Download PDF</a>
+    <article class="feature" data-cms="hero">
+      <a class="cover" href="closed-exit.html" data-read="intro" aria-label="Open The Closed Exit"><img src="assets/journal/cover.webp" alt="A profile against a burgundy sun, facing a tall stone doorway on the shore" width="1536" height="1024" fetchpriority="high"></a>
+      <div class="feature-copy">
+        <div class="kicker"><span class="line"></span>The Lead Essay<span class="diamond"></span>History</div>
+        <h1><a href="closed-exit.html" data-read="intro">The Closed Exit</a></h1>
+        <p class="dek">Racialisation, Emancipation, and the Making of Anti-Blackness</p>
+        <div class="metadata"><span>By <strong>1C</strong></span><b></b><span><i data-icon="clock"></i>75 min read</span><b></b><span>55 pages</span></div>
+        <div class="actions">
+          <a class="btn" href="closed-exit.html" data-read="intro"><i data-icon="book"></i>Read the essay</a>
+          <button class="btn outline" data-action="audio"><i data-icon="headphones"></i>Listen</button>
+          <button class="ico save" data-save="book" aria-label="Save The Closed Exit" title="Save The Closed Exit"><i data-icon="save"></i></button>
         </div>
       </div>
-      <div class="dispatch">
-        <span class="label">The Noire Dispatch</span>
-        <h2>Essays and history, delivered.</h2>
-        <form onsubmit="event.preventDefault();this.reset();this.querySelector('button').textContent='Thank you';">
-          <input type="email" placeholder="your@email.com" aria-label="Email address" required>
-          <button type="submit">Subscribe</button>
-        </form>
-        <a href="newsletter.html">Explore the Noire Briefing →</a>
+    </article>
+    <section data-cms="featured-essays" class="inside" aria-labelledby="inside-title" id="essays">
+      <div class="section-head">
+        <h2 id="inside-title"><img src="assets/journal/seal.svg" alt="">In This Issue</h2>
+        <span></span>
+        <button class="text-btn" data-panel="contents"><i data-icon="contents"></i>All chapters</button>
       </div>
+      <div class="stories" id="stories">
+        <article class="story">
+          <a class="story-link" href="closed-exit.html#ch-1" data-read="ch-1">
+            <div class="caption">Chapter I<span>14 min read</span></div>
+            <h3>Exits That Worked</h3><p>Rome, Islamic law, medieval Europe and the Malagasy highlands. How could people escape a status they inherited at birth?</p>
+          </a>
+          <button class="ico save" data-save="ch-1" aria-label="Save chapter I"><i data-icon="save"></i></button>
+        </article>
+        <article class="story">
+          <a class="story-link" href="closed-exit.html#ch-2" data-read="ch-2">
+            <div class="caption">Chapter II<span>12 min read</span></div>
+            <h3>Genesis 9, and the Manufacture of Essence</h3><p>Nine verses mention neither skin colour nor Africa. How did readers come to find both in the story of Noah and his sons?</p>
+          </a>
+          <button class="ico save" data-save="ch-2" aria-label="Save chapter II"><i data-icon="save"></i></button>
+        </article>
+        <article class="story">
+          <a class="story-link" href="closed-exit.html#ch-3" data-read="ch-3">
+            <div class="caption">Chapter III<span>12 min read</span></div>
+            <h3>1615 and 1667</h3><p>A ruling from Timbuktu and a law passed in Virginia fifty-two years later offer two different answers to the same question.</p>
+          </a>
+          <button class="ico save" data-save="ch-3" aria-label="Save chapter III"><i data-icon="save"></i></button>
+        </article>
+      </div>
+    </section>
+    <section class="inside new-essays" id="latest" aria-labelledby="latest-title">
+      <div class="section-head">
+        <h2 id="latest-title"><img src="assets/journal/seal.svg" alt="">Latest Essays</h2>
+        <a class="text-btn" href="essays.html">All essays</a>
+      </div>
+      <div id="latest-grid">
+        <article class="essay-line" id="rell">
+          <div>
+            <div class="caption">Literature <span>17 min read</span></div>
+            <h3><a href="against-the-virtue-of-weakness.html">Against the Virtue of Weakness</a></h3>
+            <p class="essay-sub">Justine, Power, and the Failure of Moral Idealism</p>
+            <div class="metadata"><span>By <strong>Rell</strong></span><b></b><span>2026</span></div>
+          </div>
+          <div class="essay-links">
+            <a class="btn outline" href="against-the-virtue-of-weakness.html"><i data-icon="book"></i>Read the essay</a>
+            <a class="link" href="assets/against-the-virtue-of-weakness.pdf" download="Against the Virtue of Weakness.pdf"><i data-icon="download"></i>Download PDF · 16 pages</a>
+          </div>
+          <button class="ico save" data-save="rell" aria-label="Save Rell’s essay"><i data-icon="save"></i></button>
+        </article>
+      </div>
+    </section>
+    <aside class="dispatch">
+      <div><span class="kicker">The Noire Dispatch</span><h2>Essays and history, delivered.</h2></div>
+      <a class="btn" href="newsletter.html"><i data-icon="mail"></i>Subscribe</a>
     </aside>
-  </main>
-
-  <section class="wrap essays" data-cms="featured-essays">
-    <div class="sec-head"><h2>Front Page Essays</h2><a href="closed-exit.html">Read the monograph →</a></div>
-    <div class="essay-grid">
-      <a class="essay" href="closed-exit.html#ch-1">
-        <span class="label">The Closed Exit · Chapter I</span>
-        <h3>Exits That Worked</h3>
-        <p>Rome, Islamic law, medieval Europe and the Malagasy highlands: four societies that held people in hereditary subordination and still left a way out.</p>
-        <span class="by">1C · pp. 12–21</span>
-      </a>
-      <a class="essay" href="closed-exit.html#ch-2">
-        <span class="label">The Closed Exit · Chapter II</span>
-        <h3>Genesis 9, and the Manufacture of Essence</h3>
-        <p>Nine verses that mention neither skin colour nor Africa, and how the Curse of Ham came to be read as both.</p>
-        <span class="by">1C · pp. 22–29</span>
-      </a>
-      <a class="essay" href="closed-exit.html#ch-3">
-        <span class="label">The Closed Exit · Chapter III</span>
-        <h3>1615 and 1667</h3>
-        <p>Ahmad Bābā’s ruling from Timbuktu, the answer from Virginia, and what the divergence shows.</p>
-        <span class="by">1C · pp. 30–37</span>
-      </a>
-    </div>
-  </section>
-
-  <section class="wrap essays" id="latest" hidden>
-    <div class="sec-head"><h2>Latest Essays</h2><a href="essays.html">All Essays →</a></div>
-    <div class="essay-grid" id="latest-grid"></div>
-  </section>
-
-  <section class="sections">
-    <div class="wrap">
-      <div class="sec-head"><h2>The Sections</h2><a href="coming-soon.html">Browse the Archive →</a></div>
-      <div class="sec-grid">
-        <a href="essays.html"><span class="n">01</span><h3>Essays</h3><p>Long-form argument and reflection.</p></a>
-        <a href="coming-soon.html"><span class="n">02</span><h3>Politics &amp; Power</h3><p>Movements, elections, and the state.</p></a>
-        <a href="coming-soon.html"><span class="n">03</span><h3>History</h3><p>The past, read for the present.</p></a>
-        <a href="coming-soon.html"><span class="n">04</span><h3>Culture</h3><p>Art, literature, music, and ideas.</p></a>
-        <a href="coming-soon.html"><span class="n">05</span><h3>Interviews</h3><p>Conversations with scholars and writers.</p></a>
-        <a href="coming-soon.html"><span class="n">06</span><h3>Reviews</h3><p>Books, film, and criticism.</p></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="about">
-    <span class="label">About the Publication</span>
-    <p>“A home for essays, history, and criticism that take the long view of freedom.”</p>
-    <a class="btn" href="coming-soon.html">Read Our Mission →</a>
-  </section>
-
-  <div data-nn-footer></div>
-
-  <script>
-    (function(){
-      var el = document.getElementById('today');
-      if (el) el.textContent = new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-      var b = document.getElementById('breaking');
-      var msg = b.querySelector('[data-cms="breaking-message"]').textContent.trim();
-      if (msg.indexOf('appears here') === -1 && localStorage.getItem('noire-breaking-dismissed') !== '1') b.hidden = false;
-      // Latest essays from the Writers' Desk / CMS (section stays hidden until there are some)
-      var esc = function (s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-      fetch(window.NOIRE_API + '/essays').then(function (r) { return r.ok ? r.json() : []; }).then(function (list) {
-        if (!Array.isArray(list) || !list.length) return;
-        document.getElementById('latest-grid').innerHTML = list.slice(0, 3).map(function (e) {
-          return '<a class="essay" href="essay.html?e=' + encodeURIComponent(e.slug) + '"><span class="label">' + esc(e.category) + '</span><h3>' + esc(e.title) + '</h3>' + (e.summary ? '<p>' + esc(e.summary) + '</p>' : '') + '<span class="by">' + esc(e.author || 'The Editors') + '</span></a>';
-        }).join('');
-        document.getElementById('latest').hidden = false;
-      }).catch(function () {});
-    })();
-  </script>
+  </div>
+  <article id="reader" hidden></article>
+</main>
+<footer class="wrap foot">
+  <div><a href="#home" class="logo">News At <em>Noire</em></a><span>© 2026 News At Noire</span></div>
+  <nav aria-label="More"><button data-panel="about">About</button><button data-panel="library">Research Library</button><button data-panel="saved">Reading list</button><a href="write.html">Writers’ Desk</a><a href="https://discord.gg/sHnwtdr4zZ">Discord</a></nav>
+</footer>
+<dialog aria-labelledby="ptitle" id="panel"><div class="sheet"><div class="panel-top"><h2 id="ptitle"></h2><button class="ico" data-action="close" aria-label="Close"><i data-icon="close"></i></button></div><div id="panel-body"></div></div></dialog>
+<div id="toast" role="status"></div>
+<section class="player" id="player" aria-label="Audio player" hidden>
+  <div class="wrap player-in">
+    <img src="assets/journal/cover.webp" alt="" width="58" height="58">
+    <div class="track"><strong>The Closed Exit</strong><span id="playing">Audio edition · 1C</span></div>
+    <button class="ico" id="rewind" data-action="rewind" aria-label="Back 15 seconds"><i data-icon="rewind"></i></button>
+    <button class="ico" id="play" data-action="play" aria-label="Play"><i data-icon="play"></i></button>
+    <div class="timeline"><time id="elapsed">0:00</time><input type="range" min="0" max="1000" value="0" aria-label="Audio position" id="seek"><time id="duration">0:00</time></div>
+    <button id="speed" data-action="speed" title="Playback speed" aria-label="Playback speed">1×</button>
+    <button class="ico" data-action="stop" aria-label="Close player"><i data-icon="close"></i></button>
+    <audio id="audio" preload="none"></audio>
+  </div>
+</section>
 </body>
 </html>
