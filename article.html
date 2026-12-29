@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="assets/theme.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Article Layout — News At Noire</title>
 <meta name="description" content="The News At Noire article layout: how essays and long-form pieces are structured, with imagery, audio, data blocks and related reading.">
@@ -64,7 +65,7 @@
   .article{max-width:720px;margin:0 auto;padding:52px 24px 30px}
   .article .kicker{display:block;margin-bottom:18px}
   .article h1{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,5vw,3.1rem);line-height:1.12;margin-bottom:16px;text-wrap:balance}
-  .article .subtitle{font-family:var(--serif);font-style:italic;font-size:clamp(1.1rem,2.4vw,1.4rem);color:#3a352d;margin-bottom:26px}
+  .article .subtitle{font-family:var(--serif);font-style:italic;font-size:clamp(1.1rem,2.4vw,1.4rem);color:var(--reading,#3a352d);margin-bottom:26px}
   .meta{display:flex;flex-wrap:wrap;align-items:center;gap:14px;font-family:var(--sans);font-size:.74rem;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:14px 0}
   .meta .author{color:var(--ink);font-weight:700}
   .meta .dot{opacity:.4}
@@ -75,7 +76,7 @@
   .hero-art .stamp{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-style:italic;color:rgba(244,241,234,.85);font-size:clamp(1.2rem,3vw,1.8rem)}
 
   /* Body */
-  .body{max-width:680px;margin:0 auto;padding:36px 24px 20px;font-size:1.14rem;color:#241f18}
+  .body{max-width:680px;margin:0 auto;padding:36px 24px 20px;font-size:1.14rem;color:var(--reading,#241f18)}
   .body p{margin-bottom:22px}
   .body h2{font-family:var(--serif);font-weight:400;font-size:1.6rem;margin:34px 0 14px}
   .body blockquote{border-left:3px solid var(--maroon);padding:4px 0 4px 22px;margin:28px 0;font-style:italic;font-size:1.3rem;color:var(--ink)}
@@ -99,7 +100,7 @@
   .img-tools .cap{flex:1;min-width:120px;font-style:italic;font-family:var(--serif);font-size:.86rem}
 
   /* Inline audio player */
-  .aud{margin:30px 0;border:1px solid var(--ink);background:#fff;display:flex;align-items:center;gap:14px;padding:14px 16px}
+  .aud{margin:30px 0;border:1px solid var(--ink);background:var(--surface,#fff);display:flex;align-items:center;gap:14px;padding:14px 16px}
   .aud .p{width:44px;height:44px;flex:none;border-radius:50%;background:var(--maroon);border:none;color:var(--cream);cursor:pointer;display:flex;align-items:center;justify-content:center}
   .aud .p:hover{background:var(--maroon-2)}
   .aud .p svg{width:17px;height:17px}
@@ -110,7 +111,7 @@
   .aud .times{display:flex;justify-content:space-between;font-family:var(--sans);font-size:.64rem;color:var(--muted);margin-top:5px}
 
   /* Data journalism blocks */
-  .data-block{margin:30px 0;border:1px solid var(--ink);background:#fff;padding:20px 22px}
+  .data-block{margin:30px 0;border:1px solid var(--ink);background:var(--surface,#fff);padding:20px 22px}
   .data-block .cap{font-family:var(--sans);font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--maroon);margin-bottom:14px;display:flex;justify-content:space-between}
   .data-block .cap .src{color:var(--muted)}
   /* bar chart */
@@ -167,6 +168,7 @@
     .related-grid{grid-template-columns:1fr}
   }
 </style>
+<link rel="stylesheet" href="assets/theme.css">
 </head>
 <body>
 

@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="assets/theme.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Essay — News At Noire</title>
 <meta name="description" content="An essay from News At Noire, a journal of Black political thought.">
@@ -25,10 +26,10 @@
   .head{max-width:720px;margin:0 auto;padding:56px 24px 0}
   .kicker{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--maroon);margin-bottom:18px}
   .head h1{font-family:var(--display);font-weight:400;font-size:clamp(38px,6vw,60px);line-height:1.06;margin-bottom:16px;text-wrap:balance}
-  .head .sub{font-style:italic;font-size:clamp(19px,2.6vw,23px);line-height:1.45;color:#3a352d;margin-bottom:26px}
+  .head .sub{font-style:italic;font-size:clamp(19px,2.6vw,23px);line-height:1.45;color:var(--reading,#3a352d);margin-bottom:26px}
   .meta{display:flex;flex-wrap:wrap;gap:8px 16px;padding:14px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);font-family:var(--sans);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
   .meta b{color:var(--ink)}
-  .body{max-width:680px;margin:0 auto;padding:36px 24px 20px;font-size:19px;line-height:1.72;color:#241f18}
+  .body{max-width:680px;margin:0 auto;padding:36px 24px 20px;font-size:19px;line-height:1.72;color:var(--reading,#241f18)}
   .body p{margin:0 0 22px;text-wrap:pretty}
   .body h2{font-family:var(--text);font-weight:400;font-size:27px;line-height:1.25;margin:38px 0 14px}
   .body h3,.body h4{font-family:var(--text);font-weight:400;font-size:22px;margin:30px 0 12px}
@@ -46,11 +47,12 @@
   .share a:hover,.share button:hover{background:var(--ink);color:var(--cream)}
   .msg{max-width:620px;margin:0 auto;padding:110px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px}
   .msg h1{font-family:var(--display);font-weight:400;font-size:44px}
-  .msg p{font-size:18px;color:#3a352d}
+  .msg p{font-size:18px;color:var(--reading,#3a352d)}
   .msg a{font-family:var(--sans);font-size:11px;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--ink);padding:0 20px;min-height:44px;display:inline-flex;align-items:center}
   .msg a:hover{background:var(--ink);color:var(--cream)}
   [hidden]{display:none!important}
 </style>
+<link rel="stylesheet" href="assets/theme.css">
 </head>
 <body>
   <div class="progress" id="progress"></div>
