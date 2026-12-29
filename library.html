@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="assets/theme.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Research Library — News At Noire</title>
 <meta name="description" content="The News At Noire Research Library: papers, historical documents, white papers and curated reading lists.">
@@ -59,7 +60,7 @@
   .sec-masthead h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,7vw,4.6rem);line-height:1}
   .sec-masthead h1 em{font-style:italic;color:var(--maroon)}
   .sec-masthead .rule{height:2px;background:var(--ink);max-width:420px;margin:20px auto 16px}
-  .sec-masthead p{font-family:var(--serif);font-style:italic;font-size:clamp(1.05rem,2.3vw,1.35rem);color:#3a352d;max-width:60ch;margin:0 auto}
+  .sec-masthead p{font-family:var(--serif);font-style:italic;font-size:clamp(1.05rem,2.3vw,1.35rem);color:var(--reading,#3a352d);max-width:60ch;margin:0 auto}
 
   /* Filter/type rail */
   .lib-controls{max-width:1180px;margin:0 auto;padding:18px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(26,26,26,.2)}
@@ -68,11 +69,11 @@
   .types button:hover{border-color:var(--maroon);color:var(--maroon)}
   .types button[aria-pressed="true"]{background:var(--maroon);border-color:var(--maroon);color:var(--cream)}
   .lib-controls .sort{display:flex;align-items:center;gap:8px;font-family:var(--sans);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-  .lib-controls select{font-family:var(--sans);font-size:.78rem;padding:7px 10px;border:1px solid var(--ink);background:#fff;color:var(--ink)}
+  .lib-controls select{font-family:var(--sans);font-size:.78rem;padding:7px 10px;border:1px solid var(--ink);background:var(--surface,#fff);color:var(--ink)}
 
   /* Library grid */
   .lib-grid{max-width:1180px;margin:0 auto;padding:26px 24px 44px;display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
-  .doc{border:1px solid var(--ink);background:#fff;display:flex;flex-direction:column;transition:box-shadow .15s}
+  .doc{border:1px solid var(--ink);background:var(--surface,#fff);display:flex;flex-direction:column;transition:box-shadow .15s}
   .doc:hover{box-shadow:0 8px 26px rgba(26,26,26,.12)}
   .doc .cover{aspect-ratio:4/3;background:linear-gradient(155deg,#2a0a10,#4a0f1a 60%,#6E1423);position:relative;border-bottom:1px solid var(--ink);display:flex;align-items:flex-end;padding:14px}
   .doc .cover.has-img{background-size:cover;background-position:center 35%;background-color:#2a0a10;overflow:hidden}
@@ -85,7 +86,7 @@
   .doc .body{padding:18px 18px 20px;display:flex;flex-direction:column;flex:1}
   .doc .body h3{font-family:var(--serif);font-weight:400;font-size:1.22rem;line-height:1.18;margin-bottom:8px}
   .doc .body .author{font-family:var(--sans);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
-  .doc .body p{font-size:.95rem;color:#3a352d;margin-bottom:14px}
+  .doc .body p{font-size:.95rem;color:var(--reading,#3a352d);margin-bottom:14px}
   .doc .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
   .doc .tags span{font-family:var(--sans);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:var(--maroon);border:1px solid rgba(110,20,35,.4);padding:3px 8px}
   .doc .actions{margin-top:auto;display:flex;gap:10px}
@@ -131,6 +132,7 @@
   .doc .essay-cover .badge{position:absolute;bottom:14px;left:14px}
   .doc .essay-cover img{width:35%;filter:brightness(0) invert(97%) sepia(12%)}
 </style>
+<link rel="stylesheet" href="assets/theme.css">
 </head>
 <body>
 

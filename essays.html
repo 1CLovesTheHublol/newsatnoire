@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="assets/theme.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Essays — News At Noire</title>
 <meta name="description" content="Essays from News At Noire: long-form argument and reflection on Black political thought, history, and culture.">
@@ -30,7 +31,7 @@
   .kicker{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--maroon);margin-bottom:16px}
   .mast h1{font-family:var(--display);font-weight:400;font-size:clamp(46px,7vw,76px);line-height:1}
   .mast .rule{height:7px;max-width:420px;margin:20px auto 16px;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink)}
-  .mast p{font-style:italic;font-size:clamp(18px,2.3vw,22px);color:#3a352d;max-width:56ch;margin:0 auto}
+  .mast p{font-style:italic;font-size:clamp(18px,2.3vw,22px);color:var(--reading,#3a352d);max-width:56ch;margin:0 auto}
   .filters{display:flex;flex-wrap:wrap;gap:8px;padding:18px 0;border-bottom:1px solid rgba(26,26,26,.2)}
   .filters button{font-family:var(--sans);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);padding:0 14px;min-height:38px;border:1px solid rgba(26,26,26,.35);background:none;cursor:pointer}
   .filters button:hover{border-color:var(--maroon);color:var(--maroon)}
@@ -40,7 +41,7 @@
   .item .cat{font-family:var(--sans);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--maroon)}
   .item h2{font-family:var(--text);font-weight:400;font-size:clamp(23px,2.6vw,29px);line-height:1.18;text-wrap:balance}
   .item:hover h2{color:var(--maroon)}
-  .item p{font-size:17px;line-height:1.5;color:#3a352d;margin-top:8px}
+  .item p{font-size:17px;line-height:1.5;color:var(--reading,#3a352d);margin-top:8px}
   .item .by{font-family:var(--sans);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:right;line-height:1.6}
   .item .by b{color:var(--ink);display:block}
   .state{padding:80px 0;text-align:center;font-style:italic;font-size:20px;color:var(--muted)}
@@ -51,6 +52,7 @@
   .desk a:hover{background:var(--ink);color:var(--cream)}
   @media(max-width:760px){.item{grid-template-columns:minmax(0,1fr)}.item .by{text-align:left}.item .by b{display:inline;margin-right:8px}}
 </style>
+<link rel="stylesheet" href="assets/theme.css">
 </head>
 <body>
   <div data-nn-header></div>

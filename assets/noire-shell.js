@@ -27,6 +27,7 @@
   var header = '<header class="nn-header"><div class="nn-wrap"><div class="nn-row">' + brand +
     '<div class="nn-right">' +
       '<form class="nn-search" role="search" action="index.html#search" method="get">' + SEARCH_SVG + '<input type="search" name="q" placeholder="Search" aria-label="Search the journal" autocomplete="off"></form>' +
+      '<button type="button" class="nn-theme" aria-label="Switch to dark mode" hidden></button>' +
       '<a class="nn-cta" href="newsletter.html">Subscribe</a>' +
       '<a class="nn-icon" href="index.html#search" aria-label="Search">' + SEARCH_SVG + '</a>' +
       '<button class="nn-icon" type="button" data-nn-open aria-label="Open menu" aria-expanded="false" aria-controls="nn-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="7" x2="21" y2="7"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="17" x2="21" y2="17"></line></svg></button>' +

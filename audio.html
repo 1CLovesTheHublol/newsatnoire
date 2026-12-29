@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="assets/theme.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Audio — News At Noire</title>
 <meta name="description" content="Readings, talks and recorded essays from News At Noire, a journal of Black political thought.">
@@ -59,11 +60,11 @@
   .sec-masthead h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,7vw,4.6rem);line-height:1}
   .sec-masthead h1 em{font-style:italic;color:var(--maroon)}
   .sec-masthead .rule{height:2px;background:var(--ink);max-width:420px;margin:20px auto 16px}
-  .sec-masthead p{font-family:var(--serif);font-style:italic;font-size:clamp(1.05rem,2.3vw,1.35rem);color:#3a352d;max-width:60ch;margin:0 auto}
+  .sec-masthead p{font-family:var(--serif);font-style:italic;font-size:clamp(1.05rem,2.3vw,1.35rem);color:var(--reading,#3a352d);max-width:60ch;margin:0 auto}
 
   /* Featured player */
   .player-wrap{max-width:900px;margin:0 auto;padding:36px 24px 10px}
-  .player{border:1px solid var(--ink);background:#fff;display:grid;grid-template-columns:180px 1fr}
+  .player{border:1px solid var(--ink);background:var(--surface,#fff);display:grid;grid-template-columns:180px 1fr}
   .player .art{background:linear-gradient(155deg,#230810,#4a0f1a 60%,#6E1423);border-right:1px solid var(--ink);display:flex;align-items:center;justify-content:center;color:rgba(244,241,234,.8)}
   .player .art svg{width:46px;height:46px}
   .player .pbody{padding:22px 24px}
@@ -90,7 +91,7 @@
   .transcript{max-width:900px;margin:0 auto;padding:0 24px}
   .transcript details{border:1px solid rgba(26,26,26,.3);border-top:none}
   .transcript summary{font-family:var(--sans);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);padding:14px 20px;cursor:pointer;background:var(--cream-2)}
-  .transcript .t-body{padding:18px 22px;font-size:1rem;color:#3a352d}
+  .transcript .t-body{padding:18px 22px;font-size:1rem;color:var(--reading,#3a352d)}
 
   /* Episode list */
   .section-head{max-width:1180px;margin:0 auto;padding:36px 24px 6px;display:flex;align-items:baseline;justify-content:space-between;gap:16px}
@@ -129,6 +130,7 @@
     .foot-inner{grid-template-columns:1fr;gap:26px}
   }
 </style>
+<link rel="stylesheet" href="assets/theme.css">
 </head>
 <body>
 

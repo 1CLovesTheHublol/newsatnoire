@@ -90,3 +90,23 @@ body.reading .mast{padding:1.1rem 0}body.reading .tagline,body.reading .ruler{di
  .essay-page .reading-page h1{font-size:clamp(2.45rem,10vw,3.8rem)}
  .essay-page .copy h2{font-size:1.4em}
 }
+/* Let the lead illustration fill the frame, as on its library card. */
+.feature .cover {position:relative}
+.feature .cover img {max-width:none;width:110.5%;margin-inline:-5.25%;object-position:center 38%}
+.feature .cover::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(180deg,rgba(26,26,26,.42),transparent 27%,transparent 64%,rgba(42,10,16,.68));
+  box-shadow:inset 0 0 0 1px rgba(26,26,26,.32);
+}
+.panel-cover img,.player-in img {object-fit:cover;object-position:center}
+@media (max-width:410px) {
+  .feature .actions {gap:.4rem}
+  .feature .actions .btn {padding-inline:.55rem;gap:.35rem}
+}
+@media (max-width:350px) {
+  .feature .actions .btn [data-icon] {display:none}
+  .feature .actions .btn {padding-inline:.4rem}
+}

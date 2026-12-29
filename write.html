@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="assets/theme.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Writers' Desk — News At Noire</title>
 <meta name="description" content="The News At Noire Writers' Desk. By invitation only.">
@@ -31,11 +32,11 @@
 
   .gate{max-width:520px;margin:0 auto;padding:72px 24px 96px;display:flex;flex-direction:column;gap:18px}
   .gate h1{font-family:var(--display);font-weight:400;font-size:clamp(40px,7vw,58px);line-height:1.02}
-  .gate p{font-size:18px;line-height:1.55;color:#3a352d}
+  .gate p{font-size:18px;line-height:1.55;color:var(--reading,#3a352d)}
   .gate .rule{height:7px;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink)}
   .field{display:flex;flex-direction:column;gap:8px}
   .field span{font-family:var(--sans);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-  .field input{min-height:50px;padding:0 14px;border:1px solid var(--ink);background:#fff;font-family:var(--sans);font-size:16px;color:var(--ink)}
+  .field input{min-height:50px;padding:0 14px;border:1px solid var(--ink);background:var(--surface,#fff);font-family:var(--sans);font-size:16px;color:var(--ink)}
   .field input:focus{outline:none;box-shadow:0 0 0 3px rgba(110,20,35,.18)}
   .field input.code{font-family:var(--text);font-size:30px;letter-spacing:.4em;text-align:center}
   .row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
@@ -54,7 +55,7 @@
   select.cat{align-self:flex-start;margin-top:14px;border:1px solid rgba(110,20,35,.4);background:none;color:var(--maroon);font-family:var(--sans);font-size:11px;letter-spacing:.2em;text-transform:uppercase;padding:9px 12px;cursor:pointer}
   textarea.t,textarea.s{width:100%;border:none;background:none;resize:none;overflow:hidden;color:var(--ink);outline:none}
   textarea.t{font-family:var(--display);font-size:clamp(36px,6vw,52px);line-height:1.1}
-  textarea.s{font-family:var(--serif);font-style:italic;font-size:clamp(19px,2.6vw,23px);line-height:1.45;color:#3a352d}
+  textarea.s{font-family:var(--serif);font-style:italic;font-size:clamp(19px,2.6vw,23px);line-height:1.45;color:var(--reading,#3a352d)}
   textarea::placeholder,.by input::placeholder{color:#a79e90}
   .by{display:flex;align-items:center;gap:8px;padding:12px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);font-family:var(--sans);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
   .by input{flex:1;border:none;background:none;outline:none;font-family:var(--sans);font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--ink);min-height:30px}
@@ -70,8 +71,9 @@
 
   .done{max-width:620px;margin:0 auto;padding:90px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px}
   .done h1{font-family:var(--display);font-weight:400;font-size:clamp(40px,7vw,60px);line-height:1.02}
-  .done p{font-size:18px;line-height:1.55;color:#3a352d}
+  .done p{font-size:18px;line-height:1.55;color:var(--reading,#3a352d)}
 </style>
+<link rel="stylesheet" href="assets/theme.css">
 </head>
 <body>
   <div data-nn-header></div>

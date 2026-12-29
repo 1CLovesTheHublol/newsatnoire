@@ -2,6 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
+<script src="assets/theme.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f9f7f1">
 <meta name="description" content="News At Noire is an independent journal of Black political thought, history, and culture — featuring essays, research, literary reviews, and long-form editorial analysis.">
@@ -27,10 +28,11 @@
 <title>News At Noire — A Journal of Black Political Thought</title>
 <link rel="icon" href="assets/journal/seal.svg">
 <link rel="preload" href="assets/journal/fonts/Fraunces_400Regular.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="assets/journal/cover.webp" as="image">
+<link rel="preload" href="assets/closed-exit-cover.webp" as="image">
 <link rel="stylesheet" href="assets/journal/style.css">
 <script src="assets/journal/journal.js" defer></script>
 <noscript><style>[data-panel],[data-action],.save{display:none!important}</style></noscript>
+<link rel="stylesheet" href="assets/theme.css">
 </head>
 <body>
 <a href="#main" class="skip">Skip to the journal</a>
@@ -46,7 +48,7 @@
       <span class="tagline">A Journal of Black Political Thought</span>
     </a>
     <div class="utils right">
-      <button data-panel="search" class="small-search text-btn" aria-label="Search"><i data-icon="search"></i></button>
+      <button type="button" class="nn-theme" aria-label="Switch to dark mode" hidden></button>
       <button data-panel="saved" class="ico" aria-label="Reading list" title="Reading list"><i data-icon="save"></i></button>
       <a href="newsletter.html" class="btn subscribe">Subscribe</a>
     </div>
@@ -71,7 +73,7 @@
       <button type="button" class="ico" aria-label="Dismiss bulletin" data-action="dismiss"><i data-icon="close"></i></button>
     </aside>
     <article class="feature" data-cms="hero">
-      <a class="cover" href="closed-exit.html" data-read="intro" aria-label="Open The Closed Exit"><img src="assets/journal/cover.webp" alt="A profile against a burgundy sun, facing a tall stone doorway on the shore" width="1536" height="1024" fetchpriority="high"></a>
+      <a class="cover" href="closed-exit.html" data-read="intro" aria-label="Open The Closed Exit"><img src="assets/closed-exit-cover.webp" alt="A black-and-white illustration of an enormous beetle lying in a bed" fetchpriority="high"></a>
       <div class="feature-copy">
         <div class="kicker"><span class="line"></span>The Lead Essay<span class="diamond"></span>History</div>
         <h1><a href="closed-exit.html" data-read="intro">The Closed Exit</a></h1>
@@ -163,7 +165,7 @@
 <div id="toast" role="status"></div>
 <section class="player" id="player" aria-label="Audio player" hidden>
   <div class="wrap player-in">
-    <img src="assets/journal/cover.webp" alt="" width="58" height="58">
+    <img src="assets/closed-exit-cover.webp" alt="" width="58" height="58">
     <div class="track"><strong>The Closed Exit</strong><span id="playing">Audio edition · 1C</span></div>
     <button class="ico" id="rewind" data-action="rewind" aria-label="Back 15 seconds"><i data-icon="rewind"></i></button>
     <button class="ico" id="play" data-action="play" aria-label="Play"><i data-icon="play"></i></button>
