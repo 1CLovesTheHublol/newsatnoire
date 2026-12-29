@@ -3,6 +3,7 @@
   const one = selector => document.querySelector(selector);
   const index = one('#section-index');
   const button = one('#save-essay');
+  const key = button.dataset.key || 'rell';
   let size = 1.23, list = [], timer;
   try {
     size = Number(localStorage.getItem('noire-size')) || size;
@@ -14,7 +15,7 @@
     progress();
   }
   function syncSave() {
-    const saved = list.includes('rell');
+    const saved = list.includes(key);
     button.setAttribute('aria-pressed', String(saved));
     button.title = saved ? 'Remove from reading list' : 'Save to reading list';
     button.setAttribute('aria-label', button.title);
@@ -24,8 +25,8 @@
     one('.progress').style.width = Math.max(0, Math.min(100, scrollY / Math.max(1, end) * 100)) + '%';
   }
   button.addEventListener('click', () => {
-    const remove = list.includes('rell');
-    const updated = remove ? list.filter(k => k !== 'rell') : [...list, 'rell'];
+    const remove = list.includes(key);
+    const updated = remove ? list.filter(k => k !== key) : [...list, key];
     let message = remove ? 'Removed from your reading list' : 'Saved to your reading list';
     try {
       localStorage.setItem('noire-list', JSON.stringify(updated));
@@ -43,10 +44,10 @@
     syncSize();
   }));
   document.addEventListener('click', e => {
-    if (!e.target.closest('summary')) index.open = false;
+    if (index && !e.target.closest('summary')) index.open = false;
   });
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && index.open) {
+    if (e.key === 'Escape' && index?.open) {
       index.open = false;
       index.querySelector('summary').focus();
     }

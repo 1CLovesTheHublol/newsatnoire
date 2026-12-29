@@ -22,17 +22,23 @@ const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll
 const get=(key,fallback)=>{try{return JSON.parse(localStorage.getItem('noire-'+key))??fallback}catch{return fallback}};
 const set=(key,value)=>{try{localStorage.setItem('noire-'+key,JSON.stringify(value))}catch{}};
 // The home page links directly to the full reader until the inline reader is ready.
-const feature = {
-  title: 'Against the Virtue of Weakness',
-  subtitle: 'Justine, Power, and the Failure of Moral Idealism',
-  slug: 'against-the-virtue-of-weakness',
-  author: 'Rell'
-};
-const essayURL = feature.slug + '.html';
+const features = [
+  {
+    key: 'how-black-people-should-address-racism', slug: 'how-black-people-should-address-racism',
+    title: 'How Black People Should Address Racism', subtitle: 'How can Black communities build power without waiting for racism to end?',
+    author: 'Bantu', category: 'Politics', minutes: 8, pages: 7
+  },
+  {
+    key: 'rell', slug: 'against-the-virtue-of-weakness',
+    title: 'Against the Virtue of Weakness', subtitle: 'Justine, Power, and the Failure of Moral Idealism',
+    author: 'Rell', category: 'Literature', minutes: 17, pages: 16
+  }
+];
+const featureById = id => features.find(f => f.key === id);
 const readingURL = 'closed-exit.html';
 const chapters = [];
-const validKeys = ['book','intro','ch-1','ch-2','ch-3','ch-4','conclusion','rell'];
-let essaySections, loadingEssay, deskEssays = [];
+const validKeys = ['book','intro','ch-1','ch-2','ch-3','ch-4','conclusion',...features.map(f => f.key)];
+let deskEssays = [];
 let narration = 'assets/closed-exit.mp3.mp3';
 const requestJSON = url => fetch(url).then(response => {
   if (!response.ok) throw new Error('Could not load ' + url);
@@ -41,34 +47,42 @@ const requestJSON = url => fetch(url).then(response => {
 function refreshSearch() {
   if (dialog.open && panelName === 'search') results($('#query').value);
 }
-function indexEssay() {
-  if (loadingEssay) return;
-  loadingEssay = fetch(essayURL).then(response => {
-    if (!response.ok) throw new Error('Could not load essay');
-    return response.text();
-  }).then(text => {
-    const doc = new DOMParser().parseFromString(text, 'text/html');
-    essaySections = Array.from(doc.querySelectorAll('.copy section'), section => ({
-      id: section.id, text: section.textContent.trim()
-    }));
-    refreshSearch();
-  }).catch(() => { loadingEssay = null; });
+function indexEssays() {
+  for (const f of features) {
+    if (f.loading || f.sections) continue;
+    f.loading = true;
+    fetch(f.slug + '.html').then(response => {
+      if (!response.ok) throw new Error('Could not load essay');
+      return response.text();
+    }).then(text => {
+      const doc = new DOMParser().parseFromString(text, 'text/html');
+      const entries = doc.querySelectorAll('.copy p[id]');
+      f.sections = Array.from(entries.length ? entries : doc.querySelectorAll('.copy section'), section => ({
+        id: section.id, text: section.textContent.trim()
+      }));
+      refreshSearch();
+    }).catch(() => { f.loading = false; });
+  }
 }
-function essayRow(heading = '', excerpt = '') {
-  return '<div class="row"><a href="' + essayURL + (heading ? '#' + encodeURIComponent(heading) : '') +
-    '"><span class="mini">Literature · Rell</span><span class="title">' + feature.title +
-    '</span><small>' + esc(excerpt || feature.subtitle) + '</small></a>' +
-    (panelName === 'saved' ? saveButton('rell') : '<time>17 min</time>') + '</div>';
+function essayRow(f, heading = '', excerpt = '') {
+  return '<div class="row"><a href="' + f.slug + '.html' + (heading ? '#' + encodeURIComponent(heading) : '') +
+    '"><span class="mini">' + esc(f.category) + ' · ' + esc(f.author) + '</span><span class="title">' + esc(f.title) +
+    '</span><small>' + esc(excerpt || f.subtitle) + '</small></a>' +
+    (panelName === 'saved' ? saveButton(f.key) : '<time>' + f.minutes + ' min</time>') + '</div>';
 }
 function findEssays(term) {
   let html = '';
-  const metadata = [feature.title, feature.subtitle, feature.author, 'Literature', '2026'].join(' ');
-  if (searchText(metadata).includes(term)) html += essayRow();
-  else if (essaySections) {
-    const result = essaySections.find(section => searchText(section.text).includes(term));
+  for (const f of features) {
+    const metadata = [f.title, f.subtitle, f.author, f.category, '2026'].join(' ');
+    if (searchText(metadata).includes(term)) {
+      html += essayRow(f);
+      continue;
+    }
+    const result = f.sections?.find(section => searchText(section.text).includes(term));
     if (result) {
       const start = Math.max(0, searchText(result.text).indexOf(term) - 48);
-      html += essayRow(result.id, (start ? '…' : '') + result.text.slice(start,start + 130).trim() + '…');
+      html += essayRow(f, result.id, (start ? '…' : '') + result.text.slice(start, start + 130).trim() +
+        (start + 130 < result.text.length ? '…' : ''));
     }
   }
   for (const e of deskEssays) {
@@ -88,6 +102,7 @@ function loadJournal() {
       else chapters[chapters.length - 1].blocks.push(b);
     }
     each('[data-read]', anchor => { anchor.href = href(anchor.dataset.read); });
+    updateSaves();
     if (location.hash.startsWith('#read/')) route();
     if (dialog.open && ['contents','saved','library'].includes(panelName)) openPanel(panelName);
     refreshSearch();
@@ -100,7 +115,7 @@ function loadJournal() {
   requestJSON(api + '/essays').then(items => {
     if (!Array.isArray(items)) return;
     deskEssays = items.filter(e => e && typeof e.title === 'string' && /^[a-z0-9-]+$/.test(e.slug) &&
-      e.slug !== feature.slug && e.title.trim().toLowerCase() !== feature.title.toLowerCase());
+      !features.some(f => e.slug === f.slug || e.title.trim().toLowerCase() === f.title.toLowerCase()));
     for (const e of deskEssays.slice(0,3)) {
       const article = document.createElement('article');
       article.className = 'essay-line';
@@ -122,7 +137,7 @@ let saved = storedKeys();
 
 let size=get('size',1.23), current='', toastTimer, searchTerm='';
 const part=id=>chapters.find(x=>x.id===id);
-const label=id=>id==='rell'?feature.title:id==='book'?'The Closed Exit':part(id)?.title||'The Closed Exit';
+const label=id=>featureById(id)?.title || part(id)?.title || 'The Closed Exit';
 const href=id=>'#read/'+(id==='book'?'intro':id);
 const minutes=ch=>Math.max(1,Math.round(ch.blocks.map(b=>b.text).join(' ').split(/\s+/).length/245));
 const saveButton=id=>'<button class="ico save" data-save="'+id+'">'+icon('save')+'</button>';
@@ -143,7 +158,8 @@ each('i[data-icon]',el=>el.innerHTML=icon(el.dataset.icon));
 const dialog=$('#panel'), body=$('#panel-body');
 let panelName='';
 function row(id,excerpt='',index=null){
-  if (id === 'rell') return essayRow();
+  const essay = featureById(id);
+  if (essay) return essayRow(essay);
   const ch=part(id);
   return '<div class="row"><a href="'+href(id)+(index===null?'':'/'+index)+'"><span class="mini">'+(ch?.num|| (ch?'The Closed Exit':'Monograph'))+'</span><span class="title">'+esc(label(id))+'</span>'+(excerpt?'<small>'+esc(excerpt)+'</small>':'')+'</a>'+(panelName==='saved'?saveButton(id):'<time>'+(ch?minutes(ch):75)+' min</time>')+'</div>';
 }
@@ -176,16 +192,16 @@ function openPanel(name){
   if(name==='menu')body.innerHTML=menu;
   if(name==='contents')body.innerHTML='<div class="help">The Closed Exit · By 1C · 75 min read</div>'+contents()+pdf;
   if(name==='library')body.innerHTML='<p class="kicker">Monograph · 2026</p><div class="panel-cover"><img src="assets/journal/cover.webp" alt=""><div><h3>The Closed Exit</h3><p class="prose">Racialisation, Emancipation, and the Making of Anti-Blackness</p><p class="help">1C · 55 pages</p></div></div><div class="actions"><a href="#read/intro" class="btn">'+icon('book')+'Read</a><button class="btn outline" data-panel="contents">All chapters</button>'+saveButton('book')+'</div>'+pdf;
-  if(name==='library')body.insertAdjacentHTML('beforeend',
-    '<div class="library-entry"><p class="kicker">Literature · Rell</p><h3><a href="'+essayURL+'">'+feature.title+'</a></h3>'+
-    '<p class="help">'+feature.subtitle+'</p><div class="actions"><a href="'+essayURL+'" class="btn">'+icon('book')+'Read</a>'+saveButton('rell')+'</div>'+
-    '<a class="link" href="assets/'+feature.slug+'.pdf" download="'+feature.title+'.pdf">'+icon('download')+'Download PDF · 16 pages</a></div>'+
-    '<a class="link" href="library.html">Visit the Research Library</a>');
-  if(name==='about')body.innerHTML='<img src="assets/journal/cover.webp" class="about-art" alt=""><p class="pull">“A home for essays, history, and criticism that take the long view of freedom.”</p><p class="prose">News At Noire is an independent journal of Black political thought, history and culture. Our inaugural issue features <em>The Closed Exit</em>, a monograph by 1C, and <em>Against the Virtue of Weakness</em>, a literary essay by Rell.</p><div class="actions"><button class="btn" data-panel="contents">Explore the issue</button><a class="btn outline" href="newsletter.html">Subscribe</a></div>';
+  if(name==='library')body.insertAdjacentHTML('beforeend', features.map(f =>
+    '<div class="library-entry"><p class="kicker">'+esc(f.category)+' · '+esc(f.author)+'</p><h3><a href="'+f.slug+'.html">'+esc(f.title)+'</a></h3>'+
+    '<p class="help">'+esc(f.subtitle)+'</p><div class="actions"><a href="'+f.slug+'.html" class="btn">'+icon('book')+'Read</a>'+saveButton(f.key)+'</div>'+
+    '<a class="link" href="assets/'+f.slug+'.pdf" download="'+esc(f.title)+'.pdf">'+icon('download')+'Download PDF · '+f.pages+' pages</a></div>'
+  ).join('')+'<a class="link" href="library.html">Visit the Research Library</a>');
+  if(name==='about')body.innerHTML='<img src="assets/journal/cover.webp" class="about-art" alt=""><p class="pull">“A home for essays, history, and criticism that take the long view of freedom.”</p><p class="prose">News At Noire is an independent journal of Black political thought, history and culture. Our inaugural issue features <em>The Closed Exit</em> by 1C, <em>How Black People Should Address Racism</em> by Bantu and <em>Against the Virtue of Weakness</em> by Rell.</p><div class="actions"><button class="btn" data-panel="contents">Explore the issue</button><a class="btn outline" href="newsletter.html">Subscribe</a></div>';
   if(name==='saved')body.innerHTML=saved.size?'<p class="help">Saved on this device</p>'+[...saved].map(id=>row(id)).join(''):'<p class="prose">Your reading list is empty. Select the bookmark beside an essay or chapter to keep it here.</p><button class="link" data-panel="contents">Browse all chapters</button>';
   if(name==='search'){
     body.innerHTML='<div class="field">'+icon('search')+'<input type="search" aria-label="Search titles and passages" id="query" placeholder="Search titles and passages…" autocomplete="off"></div><div id="matches" aria-live="polite"></div>';
-    indexEssay();searchTerm='';results('');$('#query').oninput=e=>{searchTerm=e.target.value.trim();results(searchTerm)};
+    indexEssays();searchTerm='';results('');$('#query').oninput=e=>{searchTerm=e.target.value.trim();results(searchTerm)};
   }
   if(!chapters.length)body.querySelectorAll('a[href^="#read/"]').forEach(a=>{
     a.href=readingURL+'#'+a.hash.split('/')[1];
