@@ -188,7 +188,7 @@
 
   <!-- Search field + filters toggle -->
   <div class="search-row">
-    <form class="search-field" id="searchForm" role="search" action="coming-soon.html" method="get">
+    <form class="search-field" id="searchForm" role="search" action="index.html#search" method="get">
       <svg class="mag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.5" y2="16.5"></line></svg>
       <input type="search" id="q" name="q" placeholder="Search articles, essays, authors, tags…" autocomplete="off" aria-label="Search the journal">
       <button type="button" class="filters-btn" id="filtersBtn" aria-expanded="false" aria-controls="filtersPanel">
@@ -338,6 +338,8 @@
   <div data-nn-footer></div>
 
   <script>
+    const submitted = new URLSearchParams(location.search).get('q');
+    if (submitted) location.replace('index.html?q=' + encodeURIComponent(submitted) + '#search');
     // ---- Filters panel toggle ----
     (function(){
       var btn = document.getElementById('filtersBtn');

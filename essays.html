@@ -64,7 +64,7 @@
     </section>
     <div class="wrap">
       <div class="filters" id="filters" role="group" aria-label="Filter by section" hidden></div>
-      <div class="list" id="list"><p class="state">Loading essays…</p></div>
+      <div class="list" id="list"><a class="item" href="against-the-virtue-of-weakness.html"><span class="cat">Literature</span><div><h2>Against the Virtue of Weakness</h2><p>Justine, Power, and the Failure of Moral Idealism</p></div><span class="by"><b>Rell</b>2026</span></a></div>
     </div>
   </main>
   <section class="desk"><div class="wrap"><p>Contributors with an invitation can write here.</p><a href="write.html">Writers' Desk →</a></div></section>
@@ -73,15 +73,22 @@
 (function () {
   var list = document.getElementById('list'), filters = document.getElementById('filters'), all = [], cur = 'All';
   function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function date(d) { var x = new Date(d); return isNaN(x) ? '' : x.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); }
+  function date(d) { if (!d) return ''; var x = new Date(d); return isNaN(x) ? '' : x.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); }
+  var feature = {
+    slug: 'against-the-virtue-of-weakness', title: 'Against the Virtue of Weakness',
+    summary: 'Justine, Power, and the Failure of Moral Idealism', author: 'Rell', category: 'Literature'
+  };
   function render() {
     var items = all.filter(function (e) { return cur === 'All' || e.category === cur; });
     list.innerHTML = items.length ? items.map(function (e) {
-      return '<a class="item" href="essay.html?e=' + encodeURIComponent(e.slug) + '"><span class="cat">' + esc(e.category) + '</span><div><h2>' + esc(e.title) + '</h2>' + (e.summary ? '<p>' + esc(e.summary) + '</p>' : '') + '</div><span class="by"><b>' + esc(e.author || 'The Editors') + '</b>' + date(e.date) + '</span></a>';
+      var href = e === feature ? 'against-the-virtue-of-weakness.html' : 'essay.html?e=' + encodeURIComponent(e.slug);
+      return '<a class="item" href="' + href + '"><span class="cat">' + esc(e.category) + '</span><div><h2>' + esc(e.title) + '</h2>' + (e.summary ? '<p>' + esc(e.summary) + '</p>' : '') + '</div><span class="by"><b>' + esc(e.author || 'The Editors') + '</b>' + (e === feature ? '2026' : date(e.date)) + '</span></a>';
     }).join('') : '<p class="state">The first essays are on their way.</p>';
   }
   fetch(window.NOIRE_API + '/essays').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
-    all = Array.isArray(d) ? d : [];
+    all = [feature].concat((Array.isArray(d) ? d : []).filter(function (e) {
+      return e.slug !== feature.slug && String(e.title || '').trim().toLowerCase() !== feature.title.toLowerCase();
+    }));
     var cats = ['All'].concat(all.map(function (e) { return e.category; }).filter(function (c, i, a) { return c && a.indexOf(c) === i; }));
     if (cats.length > 2) {
       filters.hidden = false;
@@ -89,7 +96,7 @@
       filters.querySelectorAll('button').forEach(function (b) { b.onclick = function () { cur = b.textContent; filters.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); render(); }; });
     }
     render();
-  }).catch(function () { list.innerHTML = '<p class="state">Essays couldn\u2019t be loaded just now. Please try again shortly.</p>'; });
+  }).catch(function () { all = [feature]; render(); });
 })();
 </script>
 </body>

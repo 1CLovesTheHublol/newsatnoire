@@ -126,6 +126,10 @@
     .reviews{grid-template-columns:1fr}
     .foot-inner{grid-template-columns:1fr;gap:26px}
   }
+  .lit-lead .art{aspect-ratio:1.2;background:#77162b}
+  .essay-actions{margin:28px 0;display:flex;flex-wrap:wrap;gap:14px}
+  .essay-actions a{font:15px var(--sans);padding:12px 16px;border:1px solid var(--maroon);color:var(--maroon)}
+  .essay-actions a:first-child{background:var(--maroon);color:var(--cream)}
 </style>
 </head>
 <body>
@@ -138,85 +142,21 @@
     <span class="kicker">The Literary Review</span>
     <h1>Literature &amp; <em>Letters</em></h1>
     <div class="rule"></div>
-    <p>Essays, philosophy, political theory and criticism — the reading life of News At Noire, in the manner of a premium literary journal.</p>
+    <p>Essays, philosophy, political theory and criticism from News At Noire.</p>
   </section>
 
-  <!-- Genre index -->
-  <nav class="genres" aria-label="Literary genres">
-    <a href="coming-soon.html">Essays</a>
-    <a href="coming-soon.html">Philosophy</a>
-    <a href="coming-soon.html">Political Theory</a>
-    <a href="coming-soon.html">Book Reviews</a>
-    <a href="coming-soon.html">Literary Reviews</a>
-    <a href="coming-soon.html">Historical Commentary</a>
-    <a href="coming-soon.html">Editorial Analysis</a>
-  </nav>
-
-  <!-- Lead literary feature -->
-  <div class="section-head"><h2>The Featured Reading</h2><a href="coming-soon.html">All Literature →</a></div>
+  <div class="section-head"><h2>The Featured Reading</h2><a href="essays.html">All essays</a></div>
   <section class="lit-lead" data-cms="lit-lead">
-    <a class="art" href="coming-soon.html"><span class="stamp">Coming Soon</span></a>
+    <a class="art" href="against-the-virtue-of-weakness.html" aria-label="Read Against the Virtue of Weakness">
+      <span class="stamp"><img src="assets/journal/seal.svg" width="150" height="150" alt="" style="filter:brightness(0) invert(97%) sepia(12%)"></span>
+    </a>
     <div class="copy">
-      <span class="kicker">Philosophy</span>
-      <h3><a href="coming-soon.html">The featured literary essay appears here</a></h3>
-      <p>An editor selects one long-form piece — an essay, a work of political theory, or a critical reading — to anchor the section.</p>
-      <span class="byline">Full piece · Coming Soon</span>
-    </div>
-  </section>
-
-  <!-- Column set -->
-  <section class="lit-cols" data-cms="lit-columns">
-    <article class="lit-item">
-      <span class="kicker">Political Theory</span>
-      <h4><a href="coming-soon.html">Column title</a></h4>
-      <p>Short standfirst introducing a work of theory or argument.</p>
-      <span class="byline">Coming Soon</span>
-    </article>
-    <article class="lit-item">
-      <span class="kicker">Historical Commentary</span>
-      <h4><a href="coming-soon.html">Column title</a></h4>
-      <p>Short standfirst introducing a historical reading or commentary.</p>
-      <span class="byline">Coming Soon</span>
-    </article>
-    <article class="lit-item">
-      <span class="kicker">Editorial Analysis</span>
-      <h4><a href="coming-soon.html">Column title</a></h4>
-      <p>Short standfirst introducing an editorial analysis piece.</p>
-      <span class="byline">Coming Soon</span>
-    </article>
-  </section>
-
-  <!-- Reviews -->
-  <div class="reviews-band">
-    <div class="section-head"><h2>Book &amp; Literary Reviews</h2><a href="coming-soon.html">All Reviews →</a></div>
-    <section class="reviews" data-cms="lit-reviews">
-      <article class="review">
-        <div class="cover"></div>
-        <div>
-          <span class="kicker">Book Review</span>
-          <h4><a href="coming-soon.html">Title of the reviewed work</a></h4>
-          <div class="stars" aria-label="Rating">★★★★☆</div>
-          <p>Reviewer name · Coming Soon</p>
-        </div>
-      </article>
-      <article class="review">
-        <div class="cover"></div>
-        <div>
-          <span class="kicker">Literary Review</span>
-          <h4><a href="coming-soon.html">Title of the reviewed work</a></h4>
-          <div class="stars" aria-label="Rating">★★★★★</div>
-          <p>Reviewer name · Coming Soon</p>
-        </div>
-      </article>
-    </section>
-  </div>
-
-  <!-- Latest essays (CMS-ready) -->
-  <div class="section-head"><h2>Latest in Literature</h2><a href="coming-soon.html">Browse All →</a></div>
-  <section class="cms-empty" data-cms="lit-latest">
-    <div class="frame">
-      <p class="lead">Newly published literary pieces will list here.</p>
-      <p>Essays, philosophy, theory and reviews appear as editors publish them.</p>
+      <span class="kicker">Literary criticism</span>
+      <h3><a href="against-the-virtue-of-weakness.html">Against the Virtue of Weakness</a></h3>
+      <p><em>Justine, Power, and the Failure of Moral Idealism</em></p>
+      <p>Rell reads the Marquis de Sade’s <em>Justine</em> alongside Nietzsche to ask when moral restraint is a choice and when it reflects a lack of power.</p>
+      <span class="byline">Rell · 17 min read · 2026</span>
+      <div class="essay-actions"><a href="against-the-virtue-of-weakness.html">Read essay</a><a href="assets/against-the-virtue-of-weakness.pdf" download="Against the Virtue of Weakness.pdf">Download PDF · 16 pages</a></div>
     </div>
   </section>
 
