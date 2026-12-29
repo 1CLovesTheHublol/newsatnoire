@@ -38,11 +38,17 @@
 }
 @media (max-width:760px) {
   /* Pair the menu and search on the left with the theme and bookmark on the right. */
-  .mast .utils.right .small-search {display:none}
   .mast .utils.left .text-btn,.mast .utils.right .ico {display:inline-flex}
   .mast .utils :is(.text-btn,.ico,.nn-theme) {width:clamp(34px,10vw,42px);height:44px}
   .mast .utils.right .nn-theme {margin:0}
-  .mast .tagline {font-size:clamp(.54rem,2.32vw,.72rem);letter-spacing:.105em}
+  body:not(.reading) .mast {padding:.9rem 0 2.25rem}
+  .mast .tagline {
+    position:absolute;
+    inset:auto 0 .95rem;
+    margin:0;
+    font-size:clamp(.57rem,2.55vw,.72rem);
+    letter-spacing:.125em;
+  }
   .mast .identity .logo {font-size:clamp(1.55rem,7.85vw,3.47rem)}
   .mast .utils.left .text-btn span {display:none}
   .nn-header .nn-right {gap:0}
